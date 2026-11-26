@@ -1,0 +1,17 @@
+[package]
+name = "ashkan-hub-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ashkan-hub"
+path = "src/main.rs"
+
+[dependencies]
+ashkan-hub-core = { path = "../core" }
+tokio.workspace = true
+clap = { version = "4", features = ["derive"] }
+indicatif = "0.17"
+comfy-table = "7"
+colored = "2"

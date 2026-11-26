@@ -1,0 +1,97 @@
+name: Build & Release Ashkan Hub (macOS & Windows)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-check:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - run: npm ci
+      - run: npm run build
+      - run: cargo test --workspace
+
+  bundle:
+    name: Release (${{ matrix.platform }})
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: test-and-check
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            tauri_args: "--target aarch64-apple-darwin"
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            tauri_args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: swatinem/rust-cache@v2
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Ashkan Hub v__VERSION__"
+          releaseBody: |
+            ## Ashkan Hub v__VERSION__
+
+            Unified **Windows & macOS** App Manager, Installer, and Changelog Viewer for HamidRezaAshkiyan apps.
+
+            ### Quick Install
+            - **macOS**: `curl -fsSL https://raw.githubusercontent.com/HamidRezaAshkiyan/ashkan-hub/main/scripts/install.sh | bash`
+            - **Windows (PowerShell 7)**: `irm https://raw.githubusercontent.com/HamidRezaAshkiyan/ashkan-hub/main/scripts/install.ps1 | iex`
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.tauri_args }}
+
+      - name: Build & Package Standalone CLI (macOS)
+        if: matrix.platform == 'macos-latest'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cargo build --release -p ashkan-hub-cli --target aarch64-apple-darwin
+          tar -czf ashkan-hub-cli-macos-arm64.tar.gz -C target/aarch64-apple-darwin/release ashkan-hub
+          TAG="${GITHUB_REF_NAME}"
+          gh release upload "$TAG" ashkan-hub-cli-macos-arm64.tar.gz scripts/install.sh scripts/install.ps1 --clobber
+
+      - name: Build & Package Standalone CLI (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cargo build --release -p ashkan-hub-cli
+          Compress-Archive -Path target/release/ashkan-hub.exe -DestinationPath ashkan-hub-cli-windows-x64.zip -Force
+          $tag = $env:GITHUB_REF_NAME
+          gh release upload $tag ashkan-hub-cli-windows-x64.zip --clobber

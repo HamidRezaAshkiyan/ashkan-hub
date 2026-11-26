@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "owner": "HamidRezaAshkiyan",
+  "apps": [
+    {
+      "id": "aegis",
+      "name": "Aegis",
+      "tagline": "System-wide ad, tracker & OS telemetry blocker with local DNS and proxy dashboard",
+      "description": "System-wide ad, tracker, and OS telemetry blocker combining local DNS, HTTP/SOCKS5 proxies with VPN chaining, and a live web dashboard.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/aegis",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["privacy", "dns", "proxy", "rust"],
+      "install_rules": {
+        "macos-arm64": { "kind": "dmg", "asset_pattern": "(?i)aegis.*macos.*arm64.*\\.dmg$" },
+        "macos-x64": { "kind": "dmg", "asset_pattern": "(?i)aegis.*macos.*x86_64.*\\.dmg$" },
+        "windows-x64": { "kind": "exe_installer", "asset_pattern": "(?i)aegis.*windows.*x86_64.*\\.exe$" }
+      },
+      "detect": {
+        "macos_app": "Aegis.app",
+        "binary": "aegis",
+        "windows_exe": "Aegis.exe"
+      }
+    },
+    {
+      "id": "clop-rs",
+      "name": "Clop-rs",
+      "tagline": "Automatic clipboard, Downloads, image, video & PDF optimizer with floating HUD",
+      "description": "Cross-platform (macOS/Windows) automatic clipboard, Downloads, image, video, and PDF optimizer with floating HUD, TUI, and CLI.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/clop-rs",
+      "platforms": ["macos-arm64", "windows-x64"],
+      "tags": ["optimizer", "media", "clipboard", "rust"],
+      "install_rules": {
+        "macos-arm64": { "kind": "dmg", "asset_pattern": "(?i)clop-rs.*macos.*arm64.*\\.dmg$" },
+        "windows-x64": { "kind": "exe_installer", "asset_pattern": "(?i)clop-rs.*windows.*x64.*\\.exe$" }
+      },
+      "detect": {
+        "macos_app": "Clop-rs.app",
+        "binary": "clop-cli",
+        "windows_exe": "clop-rs.exe"
+      }
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "tagline": "Cross-platform Bullet Journal companion (TUI, GUI, Web, CLI) for Obsidian vaults",
+      "description": "Cross-platform Bullet Journal companion with TUI, native GUI, Web GUI, and CLI backed by Obsidian-compatible Markdown vaults.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/folio",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["bujo", "journal", "obsidian", "rust"],
+      "install_rules": {
+        "macos-arm64": { "kind": "app_zip", "asset_pattern": "(?i)folio.*macos.*universal.*\\.app\\.zip$" },
+        "macos-x64": { "kind": "app_zip", "asset_pattern": "(?i)folio.*macos.*universal.*\\.app\\.zip$" },
+        "windows-x64": { "kind": "exe_installer", "asset_pattern": "(?i)folio.*windows.*x64.*setup\\.exe$" }
+      },
+      "detect": {
+        "macos_app": "Folio.app",
+        "binary": "folio",
+        "windows_exe": "folio.exe"
+      }
+    },
+    {
+      "id": "ophiuchi-rs",
+      "name": "Ophiuchi-rs",
+      "tagline": "Localhost SSL reverse proxy manager with local Root CA and hosts sync",
+      "description": "Cross-platform localhost SSL reverse proxy manager with local Root CA, managed hosts sync, and Standard/Tunnel editions.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/ophiuchi-rs",
+      "platforms": ["macos-arm64", "windows-x64"],
+      "tags": ["ssl", "proxy", "localhost", "tauri"],
+      "install_rules": {
+        "macos-arm64": { "kind": "dmg", "asset_pattern": "(?i)^Ophiuchi-rs_.*aarch64\\.dmg$" },
+        "windows-x64": { "kind": "exe_installer", "asset_pattern": "(?i)^Ophiuchi-rs_.*x64-setup\\.exe$" }
+      },
+      "detect": {
+        "macos_app": "Ophiuchi-rs.app",
+        "windows_exe": "Ophiuchi-rs.exe"
+      }
+    },
+    {
+      "id": "paddisplay",
+      "name": "PadDisplay",
+      "tagline": "Turn your iPad into an extended second macOS monitor over Wi-Fi/USB via Safari",
+      "description": "Native macOS menu bar app turning an iPad into an extended second monitor over Wi-Fi/USB via Safari with no iOS app required.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/PadDisplay",
+      "platforms": ["macos-arm64"],
+      "tags": ["display", "ipad", "macos", "swift"],
+      "install_rules": {
+        "macos-arm64": { "kind": "dmg", "asset_pattern": "(?i)paddisplay.*\\.dmg$" }
+      },
+      "detect": {
+        "macos_app": "PadDisplay.app"
+      }
+    },
+    {
+      "id": "pomo-pet",
+      "name": "PomoPet",
+      "tagline": "Dual-native Pomodoro & desk-break companion with 16x16 pixel-art pets",
+      "description": "Dual-native macOS & Windows Pomodoro and desk-break companion with shared 16x16 pixel-art pets, menu bar/taskbar timers, and break overlays.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/pomo-pet",
+      "platforms": ["macos-arm64", "windows-x64"],
+      "tags": ["pomodoro", "productivity", "swift", "winui"],
+      "install_rules": {
+        "macos-arm64": { "kind": "app_zip", "asset_pattern": "(?i)pomopet.*macos.*\\.zip$" },
+        "windows-x64": { "kind": "portable_zip", "asset_pattern": "(?i)pomopet.*windows.*\\.zip$" }
+      },
+      "detect": {
+        "macos_app": "PomoPet.app",
+        "windows_exe": "PomoPet.exe"
+      }
+    },
+    {
+      "id": "umbra",
+      "name": "Umbra",
+      "tagline": "Ultra-minimal native animated dark wallpaper engine with GPU WGSL shaders",
+      "description": "Ultra-minimal native animated dark wallpaper engine rendering GPU WGSL shaders or zero-GPU static images behind desktop icons.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/umbra",
+      "platforms": ["macos-arm64", "windows-x64"],
+      "tags": ["wallpaper", "gpu", "wgsl", "rust"],
+      "install_rules": {
+        "macos-arm64": { "kind": "raw_bin", "asset_pattern": "(?i)umbra.*macos.*aarch64$", "binary_name": "umbra" },
+        "windows-x64": { "kind": "raw_bin", "asset_pattern": "(?i)umbra.*windows.*\\.exe$", "binary_name": "umbra.exe" }
+      },
+      "detect": {
+        "binary": "umbra",
+        "windows_exe": "umbra.exe"
+      }
+    },
+    {
+      "id": "caps-lang",
+      "name": "Caps-Lang",
+      "tagline": "macOS-style Caps Lock for Windows: short tap switches language, hold toggles Caps",
+      "description": "Lightweight Windows utility replicating macOS Caps Lock behavior (short tap switches input language, hold toggles Caps Lock) with OSD pill and tray.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/caps-lang",
+      "platforms": ["windows-x64"],
+      "tags": ["keyboard", "windows", "persian", "rust"],
+      "install_rules": {
+        "windows-x64": { "kind": "raw_bin", "asset_pattern": "(?i)caps-lang\\.exe$", "binary_name": "caps-lang.exe" }
+      },
+      "detect": {
+        "windows_exe": "caps-lang.exe"
+      }
+    },
+    {
+      "id": "pomodoro-cmdpal",
+      "name": "Pomodoro Command Palette",
+      "tagline": "Native Windows 11 PowerToys Command Palette & Dock Pomodoro timer extension",
+      "description": "Native Windows 11 PowerToys Command Palette & Dock Pomodoro timer extension packaged as an out-of-process COM MSIX AppExtension.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/pomodoro-cmdpal",
+      "platforms": ["windows-x64", "windows-arm64"],
+      "tags": ["powertoys", "pomodoro", "windows", "msix"],
+      "install_rules": {
+        "windows-x64": { "kind": "msix", "asset_pattern": "(?i)pomodorocmdpal.*x64\\.msix$" },
+        "windows-arm64": { "kind": "msix", "asset_pattern": "(?i)pomodorocmdpal.*arm64\\.msix$" }
+      },
+      "detect": {
+        "msix_name": "PomodoroCmdPal"
+      }
+    },
+    {
+      "id": "hafez",
+      "name": "Hafez",
+      "tagline": "Windows mosque LED/projector display manager with Quran, Duas & prayer times",
+      "description": "Windows mosque LED/projector display manager with Quran/Mafatih/Duas, prayer times, live camera, ticker, and SignalR remote server.",
+      "category": "desktop",
+      "repo": "HamidRezaAshkiyan/Hafez",
+      "platforms": ["windows-x64"],
+      "tags": ["wpf", "display", "windows", "dotnet"],
+      "install_rules": {
+        "windows-x64": { "kind": "portable_zip", "asset_pattern": "(?i)hafez.*win.*x64\\.zip$" }
+      },
+      "detect": {
+        "windows_exe": "HafezWPFUI.exe"
+      }
+    },
+    {
+      "id": "persian-keyboard-redefined",
+      "name": "Persian But Better",
+      "tagline": "Cross-platform Persian keyboard layout with Persian digits and ZWNJ half-space",
+      "description": "Cross-platform 'Persian but Better' keyboard layout with Persian digits, ZWNJ half-space, installers for Windows and macOS.",
+      "category": "devtools",
+      "repo": "HamidRezaAshkiyan/PersianKeyboardRedefined",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["keyboard", "persian", "layout"],
+      "install_rules": {
+        "macos-arm64": { "kind": "portable_zip", "asset_pattern": "(?i)persianbutbetter.*macos\\.zip$" },
+        "macos-x64": { "kind": "portable_zip", "asset_pattern": "(?i)persianbutbetter.*macos\\.zip$" },
+        "windows-x64": { "kind": "exe_installer", "asset_pattern": "(?i)persianbutbetter.*setup\\.exe$" }
+      },
+      "detect": {}
+    },
+    {
+      "id": "ashkan-card-dnx",
+      "name": "Ashkan Card (dnx)",
+      "tagline": ".NET 10 global CLI tool & REPL business card",
+      "description": ".NET 10 dnx global CLI tool & REPL displaying HamidReza Ashkiyan's terminal business card, links, repos, and activity.",
+      "category": "cli",
+      "repo": "HamidRezaAshkiyan/ashkan-card-dnx",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["cli", "dotnet", "card"],
+      "install_rules": {
+        "macos-arm64": { "kind": "dotnet_tool", "package_id": "HamidRezaAshkiyan" },
+        "macos-x64": { "kind": "dotnet_tool", "package_id": "HamidRezaAshkiyan" },
+        "windows-x64": { "kind": "dotnet_tool", "package_id": "HamidRezaAshkiyan" }
+      },
+      "detect": {
+        "binary": "hamidrezaashkiyan"
+      }
+    },
+    {
+      "id": "notion-tui",
+      "name": "Notion TUI",
+      "tagline": "Minimal terminal UI for Notion with first-class HTTP/SOCKS5 proxy support",
+      "description": "Minimal TUI for browsing, creating, and appending to Notion pages/databases with first-class HTTP/SOCKS5 proxy support.",
+      "category": "cli",
+      "repo": "HamidRezaAshkiyan/notion-tui",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["notion", "tui", "python", "proxy"],
+      "install_rules": {
+        "macos-arm64": { "kind": "pip_wheel", "asset_pattern": "(?i)notion_tui.*\\.whl$", "package_id": "notion-tui" },
+        "macos-x64": { "kind": "pip_wheel", "asset_pattern": "(?i)notion_tui.*\\.whl$", "package_id": "notion-tui" },
+        "windows-x64": { "kind": "pip_wheel", "asset_pattern": "(?i)notion_tui.*\\.whl$", "package_id": "notion-tui" }
+      },
+      "detect": {
+        "binary": "notion-tui"
+      }
+    },
+    {
+      "id": "open-fonts-installer",
+      "name": "Open Fonts Installer",
+      "tagline": "Zero-dependency interactive installer for 19 open-source Persian & coding fonts",
+      "description": "Interactive and CLI installer for 19 open-source Persian, coding, and UI fonts (Vazirmatn, JetBrains Mono, etc.) across macOS and Windows.",
+      "category": "devtools",
+      "repo": "HamidRezaAshkiyan/open-fonts-installer",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["fonts", "persian", "script"],
+      "install_rules": {
+        "macos-arm64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/open-fonts-installer/main/install-fonts.sh" },
+        "macos-x64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/open-fonts-installer/main/install-fonts.sh" },
+        "windows-x64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/open-fonts-installer/main/install-fonts.ps1" }
+      },
+      "detect": {}
+    },
+    {
+      "id": "rtl-patch",
+      "name": "RTL Patch",
+      "tagline": "Cross-platform RTL (Persian/Arabic/Hebrew) patcher for Cursor, VS Code & OpenCode",
+      "description": "Cross-platform CLI & watcher patching Cursor, VS Code, and OpenCode for RTL prose rendering while keeping code LTR.",
+      "category": "devtools",
+      "repo": "HamidRezaAshkiyan/rtl-patch",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["rtl", "persian", "vscode", "cursor"],
+      "install_rules": {
+        "macos-arm64": { "kind": "npm_package", "package_id": "github:HamidRezaAshkiyan/rtl-patch" },
+        "macos-x64": { "kind": "npm_package", "package_id": "github:HamidRezaAshkiyan/rtl-patch" },
+        "windows-x64": { "kind": "npm_package", "package_id": "github:HamidRezaAshkiyan/rtl-patch" }
+      },
+      "detect": {
+        "binary": "rtl-patch"
+      }
+    },
+    {
+      "id": "agent-bridge",
+      "name": "Agent Bridge",
+      "tagline": "Toolkit to install coding agents & configure AI providers across 16 tools",
+      "description": "Zero-dependency toolkit to install coding agents, configure 12+ AI providers across 16 tools, and run local Anthropic/OpenAI & MCP bridges.",
+      "category": "devtools",
+      "repo": "HamidRezaAshkiyan/agent-bridge",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["ai", "agents", "bridge", "cli"],
+      "install_rules": {
+        "macos-arm64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/agent-bridge/main/install-agent.sh" },
+        "macos-x64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/agent-bridge/main/install-agent.sh" },
+        "windows-x64": { "kind": "script_url", "script_url": "https://raw.githubusercontent.com/HamidRezaAshkiyan/agent-bridge/main/install-agent.ps1" }
+      },
+      "detect": {}
+    },
+    {
+      "id": "folio-obsidian",
+      "name": "Folio for Obsidian",
+      "tagline": "Obsidian plugin with dedicated Folio Bullet Journal view and RTL support",
+      "description": "Obsidian plugin (folio-bujo) with dedicated Folio Bullet Journal view, Live Preview/Reading View rendering, RTL, and paper tracking.",
+      "category": "obsidian",
+      "repo": "HamidRezaAshkiyan/folio-obsidian",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["obsidian", "plugin", "bujo"],
+      "install_rules": {
+        "macos-arm64": { "kind": "obsidian_plugin", "package_id": "folio-bujo" },
+        "macos-x64": { "kind": "obsidian_plugin", "package_id": "folio-bujo" },
+        "windows-x64": { "kind": "obsidian_plugin", "package_id": "folio-bujo" }
+      },
+      "detect": {
+        "obsidian_plugin_id": "folio-bujo"
+      }
+    },
+    {
+      "id": "obsidian-persian-calendar",
+      "name": "Obsidian Persian Calendar",
+      "tagline": "Solar Hijri (Jalali), Gregorian & Lunar Hijri calendars for Obsidian",
+      "description": "Obsidian community plugin integrating Solar Hijri (Jalali), Gregorian, and Lunar Hijri calendars with dynamic note paths and @ linking.",
+      "category": "obsidian",
+      "repo": "HamidRezaAshkiyan/obsidian-persian-calendar",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64"],
+      "tags": ["obsidian", "plugin", "jalali", "persian"],
+      "install_rules": {
+        "macos-arm64": { "kind": "obsidian_plugin", "package_id": "obsidian-persian-calendar" },
+        "macos-x64": { "kind": "obsidian_plugin", "package_id": "obsidian-persian-calendar" },
+        "windows-x64": { "kind": "obsidian_plugin", "package_id": "obsidian-persian-calendar" }
+      },
+      "detect": {
+        "obsidian_plugin_id": "obsidian-persian-calendar"
+      }
+    },
+    {
+      "id": "kartnegar",
+      "name": "KartNegar",
+      "tagline": "100% offline Android scanner for Iranian bank cards, Sheba & National IDs",
+      "description": "100% offline, zero-permission Android scanner for Iranian bank cards, Sheba (IBAN), and National IDs with on-device OCR. Scan the QR code to open GitHub Releases on your phone.",
+      "category": "android_qr",
+      "repo": "HamidRezaAshkiyan/kartnegar",
+      "platforms": ["android"],
+      "tags": ["android", "offline", "ocr", "qr"],
+      "install_rules": {
+        "android": { "kind": "qr_release", "asset_pattern": "(?i)\\.apk$" }
+      },
+      "detect": {}
+    },
+    {
+      "id": "kharjnegar",
+      "name": "KharjNegar",
+      "tagline": "100% offline Iranian bank SMS expense tracker with Jalali analytics",
+      "description": "100% offline Iranian bank SMS expense tracker with zero INTERNET permission, Jalali calendar analytics, and SAF backups. Scan the QR code to open GitHub Releases on your phone.",
+      "category": "android_qr",
+      "repo": "HamidRezaAshkiyan/kharjnegar",
+      "platforms": ["android"],
+      "tags": ["android", "finance", "offline", "qr"],
+      "install_rules": {
+        "android": { "kind": "qr_release", "asset_pattern": "(?i)\\.apk$" }
+      },
+      "detect": {}
+    },
+    {
+      "id": "hafez-controller",
+      "name": "Hafez Controller",
+      "tagline": "Persian RTL mobile remote controller for Hafez desktop over local Wi-Fi",
+      "description": "Persian RTL mobile remote controller for Hafez desktop over local Wi-Fi using QR pairing, REST API, and SignalR. Scan the QR code to open GitHub Releases on your phone.",
+      "category": "android_qr",
+      "repo": "HamidRezaAshkiyan/hafez_controller",
+      "platforms": ["android"],
+      "tags": ["android", "remote", "flutter", "qr"],
+      "install_rules": {
+        "android": { "kind": "qr_release", "asset_pattern": "(?i)\\.apk$" }
+      },
+      "detect": {}
+    }
+  ]
+}
