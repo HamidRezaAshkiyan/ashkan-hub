@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch (_) {}
+    </script>
+    <title>Ashkan Hub — All Projects, GitHub Pages & Quick Downloads</title>
+    <meta
+      name="description"
+      content="Central directory of all HamidReza Ashkiyan's apps, tools, GitHub Pages sites, and quick downloads for macOS, Windows, and Android."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f8fafc, #09090b);
+        --bg-elevated: light-dark(#ffffff, #121216);
+        --bg-subtle: light-dark(#f1f5f9, #18181f);
+        --border: light-dark(#e2e8f0, #27272a);
+        --border-strong: light-dark(#cbd5e1, #3f3f46);
+        --text: light-dark(#0f172a, #f4f4f5);
+        --text-muted: light-dark(#475569, #a1a1aa);
+        --text-soft: light-dark(#64748b, #71717a);
+        --accent: light-dark(#4f46e5, #818cf8);
+        --accent-bg: light-dark(#eef2ff, rgba(99, 102, 241, 0.16));
+        --accent-solid: #4f46e5;
+        --accent-solid-hover: #4338ca;
+        --green: light-dark(#047857, #34d399);
+        --green-bg: light-dark(#ecfdf5, rgba(16, 185, 129, 0.15));
+        --amber: light-dark(#b45309, #fbbf24);
+        --amber-bg: light-dark(#fffbeb, rgba(245, 158, 11, 0.15));
+        --fuchsia: light-dark(#a21caf, #e879f9);
+        --fuchsia-bg: light-dark(#fdf4ff, rgba(217, 70, 239, 0.15));
+        --shadow: light-dark(
+          0 1px 3px rgba(15, 23, 42, 0.06),
+          0 1px 3px rgba(0, 0, 0, 0.4)
+        );
+        --radius: 14px;
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Top Nav */
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 62px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .icon-btn {
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 7px 11px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--border-strong);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 52px 0 36px;
+        border-bottom: 1px solid var(--border);
+        background: radial-gradient(
+          900px 380px at 50% -80px,
+          color-mix(in srgb, var(--accent-solid) 16%, transparent),
+          transparent
+        );
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--accent-bg);
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .hero p.lead {
+        margin: 14px 0 26px;
+        max-width: 720px;
+        color: var(--text-muted);
+        font-size: 1.03rem;
+      }
+
+      .install-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .install-box {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .install-box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .cmd-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 8px 10px;
+      }
+
+      .cmd-row code {
+        flex: 1;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.76rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        color: var(--text);
+      }
+
+      .copy-btn {
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        border-radius: 7px;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .stats-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .stat-pill {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .stat-pill strong {
+        color: var(--text);
+      }
+
+      /* Sections */
+      section.block {
+        padding: 42px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-head {
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.93rem;
+        max-width: 780px;
+      }
+
+      /* GitHub Pages Directory */
+      .pages-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 16px;
+      }
+
+      .pages-cat-card {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .pages-cat-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 0 6px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .pages-cat-desc {
+        margin: 0 0 14px;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+      }
+
+      .page-link-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .page-link-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        border: 1px solid transparent;
+        transition: border-color 0.15s ease;
+      }
+
+      .page-link-item:hover {
+        border-color: var(--accent);
+      }
+
+      .page-link-item strong {
+        display: block;
+        font-size: 0.88rem;
+      }
+
+      .page-link-item span {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .page-arrow {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent);
+        white-space: nowrap;
+        padding-top: 2px;
+      }
+
+      /* Filter Toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .pill:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .pill.active {
+        background: var(--accent-solid);
+        border-color: var(--accent-solid);
+        color: #fff;
+      }
+
+      .search-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .search-input {
+        width: 240px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-size: 0.84rem;
+      }
+
+      .search-input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      /* Grouped Works */
+      .group-section {
+        margin-bottom: 34px;
+      }
+
+      .group-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .group-header h3 {
+        margin: 0;
+        font-size: 1.12rem;
+      }
+
+      .group-header p {
+        margin: 0;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 14px;
+      }
+
+      .work-card {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: var(--shadow);
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .work-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .work-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .work-title {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      .work-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.71rem;
+        font-weight: 600;
+        background: var(--bg-subtle);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+
+      .badge.live {
+        background: var(--green-bg);
+        color: var(--green);
+        border-color: transparent;
+      }
+
+      .badge.ver {
+        background: var(--accent-bg);
+        color: var(--accent);
+        border-color: transparent;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .badge.qr {
+        background: var(--fuchsia-bg);
+        color: var(--fuchsia);
+        border-color: transparent;
+      }
+
+      .badge.rel-group {
+        background: var(--amber-bg);
+        color: var(--amber);
+        border-color: transparent;
+      }
+
+      .work-desc {
+        margin: 0;
+        font-size: 0.83rem;
+        color: var(--text-muted);
+      }
+
+      .work-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 11px;
+        border-radius: 9px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        border-color: var(--border-strong);
+      }
+
+      .btn.primary {
+        background: var(--accent-solid);
+        border-color: var(--accent-solid);
+        color: #fff;
+      }
+
+      .btn.primary:hover {
+        background: var(--accent-solid-hover);
+      }
+
+      .btn.live-btn {
+        background: var(--green-bg);
+        color: var(--green);
+        border-color: transparent;
+      }
+
+      /* Native Modal Dialog */
+      dialog.quick-modal {
+        width: min(620px, calc(100vw - 24px));
+        max-height: calc(100vh - 40px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--bg-elevated);
+        color: var(--text);
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      dialog.quick-modal::backdrop {
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(3px);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-head h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .modal-body {
+        padding: 18px 20px;
+        overflow-y: auto;
+        max-height: 68vh;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .asset-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+      }
+
+      .asset-name {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.79rem;
+        word-break: break-all;
+      }
+
+      .asset-size {
+        font-size: 0.74rem;
+        color: var(--text-soft);
+      }
+
+      .qr-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--bg-subtle);
+        text-align: center;
+      }
+
+      .qr-box img {
+        background: #fff;
+        padding: 10px;
+        border-radius: 12px;
+        width: 196px;
+        height: 196px;
+      }
+
+      footer {
+        padding: 28px 0 42px;
+        color: var(--text-soft);
+        font-size: 0.84rem;
+        text-align: center;
+      }
+
+      @media (max-width: 680px) {
+        .nav-links {
+          display: none;
+        }
+        .search-input {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">A</span>
+          <span>Ashkan Hub</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#pages-directory">GitHub Pages</a>
+          <a href="#all-works">All Works</a>
+          <a href="https://github.com/HamidRezaAshkiyan/ashkan-hub/releases" target="_blank" rel="noopener">Download Hub</a>
+          <a href="https://hamidrezaashkiyan.github.io" target="_blank" rel="noopener">Portfolio</a>
+        </nav>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color scheme">
+          Theme
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-eyebrow">HamidReza Ashkiyan • Unified Ecosystem Portal</div>
+          <h1>All Apps, GitHub Pages &amp; Quick Downloads in One Place</h1>
+          <p class="lead">
+            Explore every public project, browse all live GitHub Pages sites categorized by purpose,
+            jump to related ecosystems, or download Windows &amp; macOS installers directly — or manage
+            everything automatically with the <strong>Ashkan Hub</strong> desktop app &amp; CLI.
+          </p>
+
+          <div class="install-strip">
+            <div class="install-box">
+              <div class="install-box-head">
+                <span>Install Ashkan Hub — macOS (Bash)</span>
+                <a href="https://github.com/HamidRezaAshkiyan/ashkan-hub/releases/latest" target="_blank" rel="noopener" style="color:var(--accent)">DMG &amp; Releases ↗</a>
+              </div>
+              <div class="cmd-row">
+                <code id="cmdMac">curl -fsSL https://raw.githubusercontent.com/HamidRezaAshkiyan/ashkan-hub/main/scripts/install.sh | bash</code>
+                <button class="copy-btn" type="button" data-copy="cmdMac">Copy</button>
+              </div>
+            </div>
+            <div class="install-box">
+              <div class="install-box-head">
+                <span>Install Ashkan Hub — Windows (PowerShell 7)</span>
+                <a href="https://github.com/HamidRezaAshkiyan/ashkan-hub/releases/latest" target="_blank" rel="noopener" style="color:var(--accent)">EXE &amp; Releases ↗</a>
+              </div>
+              <div class="cmd-row">
+                <code id="cmdWin">irm https://raw.githubusercontent.com/HamidRezaAshkiyan/ashkan-hub/main/scripts/install.ps1 | iex</code>
+                <button class="copy-btn" type="button" data-copy="cmdWin">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-bar" id="statsBar"></div>
+        </div>
+      </section>
+
+      <!-- Section 1: Categorized Directory of All Other GitHub Pages -->
+      <section class="block" id="pages-directory">
+        <div class="container">
+          <div class="section-head">
+            <h2>Live GitHub Pages Directory (Categorized by Character)</h2>
+            <p>
+              Every active GitHub Pages website across <code>HamidRezaAshkiyan</code>, organized by what
+              it does with a quick explanation and direct route to the live site.
+            </p>
+          </div>
+          <div class="pages-cat-grid" id="pagesDirectoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Complete Works Grouped by Related Ecosystems -->
+      <section class="block" id="all-works">
+        <div class="container">
+          <div class="section-head">
+            <h2>All Works — Grouped by Related Ecosystem</h2>
+            <p>
+              Related projects are grouped together (like <strong>Folio + Folio Obsidian</strong>,
+              <strong>PadDisplay macOS + Windows</strong>, <strong>Hafez + Mobile Controller</strong>,
+              and the <strong>Pomodoro / Telegram / Persian</strong> suites). Click
+              <strong>Quick Download</strong> on any card to grab the latest macOS/Windows installer or scan an Android QR code.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="pills" id="categoryPills"></div>
+            <div class="search-controls">
+              <button id="toggleLiveOnly" class="pill" type="button">Live Pages Only</button>
+              <button id="toggleReleasesOnly" class="pill" type="button">Has Downloads</button>
+              <input
+                id="searchInput"
+                class="search-input"
+                type="search"
+                placeholder="Search apps, tech, tags..."
+                aria-label="Search projects"
+              />
+            </div>
+          </div>
+
+          <div id="worksContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        Built with ❤️ by <a href="https://hamidrezaashkiyan.github.io" target="_blank" rel="noopener" style="text-decoration:underline">HamidReza Ashkiyan</a> •
+        <a href="https://github.com/HamidRezaAshkiyan/ashkan-hub" target="_blank" rel="noopener" style="text-decoration:underline">Source on GitHub</a>
+      </div>
+    </footer>
+
+    <!-- Native Modal Dialog with Declarative Light-Dismiss + Safari Fallback -->
+    <dialog id="quickModal" class="quick-modal" closedby="any" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Quick Download</h3>
+          <div id="modalSubtitle" style="font-size:0.8rem;color:var(--text-muted);margin-top:3px"></div>
+        </div>
+        <button id="modalCloseBtn" class="icon-btn" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </dialog>
+
+    <script>
+      const OWNER = "HamidRezaAshkiyan";
+
+      const PAGES_CATEGORIES = [
+        {
+          title: "Personal Identity & Hub",
+          desc: "Main engineering portfolio, printable resume, technical blog, and central app portal.",
+          items: [
+            {
+              name: "Personal Portfolio & Blog",
+              url: "https://hamidrezaashkiyan.github.io",
+              explain: "Senior .NET & Backend Engineer portfolio, interactive resume, and Markdown blog."
+            },
+            {
+              name: "Ashkan Hub (This Portal)",
+              url: "https://hamidrezaashkiyan.github.io/ashkan-hub/",
+              explain: "Unified catalog of all works, GitHub Pages directory, and cross-platform installer hub."
+            }
+          ]
+        },
+        {
+          title: "Desktop & Creative Productivity",
+          desc: "Interactive landing pages and live web companions for native macOS & Windows apps.",
+          items: [
+            {
+              name: "Folio — Bullet Journal",
+              url: "https://hamidrezaashkiyan.github.io/folio/",
+              explain: "Cross-platform BuJo companion (TUI, GUI, Web, CLI) backed by Obsidian Markdown vaults."
+            },
+            {
+              name: "Clop-rs — Media Optimizer",
+              url: "https://hamidrezaashkiyan.github.io/clop-rs/",
+              explain: "Automatic clipboard & Downloads image/video/PDF optimizer with floating HUD."
+            },
+            {
+              name: "Ophiuchi-rs — Local SSL Proxy",
+              url: "https://hamidrezaashkiyan.github.io/ophiuchi-rs/",
+              explain: "Localhost HTTPS reverse proxy with local Root CA, hosts sync, and public tunnels."
+            },
+            {
+              name: "FretPulse — Guitar Studio PWA",
+              url: "https://hamidrezaashkiyan.github.io/fretpulse/",
+              explain: "Strobe guitar tuner, visual metronome, drum grooves, chord finder & scale explorer."
+            },
+            {
+              name: "Hafez — Mosque Display Manager",
+              url: "https://hamidrezaashkiyan.github.io/Hafez/",
+              explain: "Open-source Windows LED/projector manager for Quran, Mafatih, Duas & prayer times."
+            }
+          ]
+        },
+        {
+          title: "AI Coding & Developer Tooling",
+          desc: "Interactive setup guides, command builders, and documentation for developer workflows.",
+          items: [
+            {
+              name: "Agent Bridge",
+              url: "https://hamidrezaashkiyan.github.io/agent-bridge/",
+              explain: "Install coding agents and configure Metis AI, AvalAI, Liara, OpenRouter & custom providers."
+            },
+            {
+              name: "RTL Patch",
+              url: "https://hamidrezaashkiyan.github.io/rtl-patch/",
+              explain: "Global Persian/Arabic/Hebrew RTL prose patcher for Cursor, VS Code & OpenCode."
+            },
+            {
+              name: "WSL .NET Setup",
+              url: "https://hamidrezaashkiyan.github.io/wsl-dotnet-setup/",
+              explain: "One-command Ubuntu/Debian WSL .NET & modern CLI bootstrapper with web command builder."
+            }
+          ]
+        },
+        {
+          title: "Telegram & Proxy Tools",
+          desc: "Fast terminal Telegram clients and zero-config WebProxy builders.",
+          items: [
+            {
+              name: "tg-tui — Rust Telegram TUI",
+              url: "https://hamidrezaashkiyan.github.io/tg-tui/",
+              explain: "Pure-Rust MTProto terminal Telegram client with multi-account sessions & inline images."
+            },
+            {
+              name: "TeleGate — Telegram WebProxy",
+              url: "https://hamidrezaashkiyan.github.io/telegate/",
+              explain: "Dual-world tg://webproxy for Cloudflare Workers (TypeScript) and VPS/Docker (Rust)."
+            }
+          ]
+        },
+        {
+          title: "Persian Language & Offline Android",
+          desc: "Live Persian keyboard tester and privacy-first, 100% offline Iranian Android utilities.",
+          items: [
+            {
+              name: "Persian But Better (Live Tester)",
+              url: "https://hamidrezaashkiyan.github.io/PersianKeyboardRedefined/",
+              explain: "Redesigned cross-platform Persian keyboard layout with ZWNJ half-space & Persian digits."
+            },
+            {
+              name: "KartNegar — Offline Card Scanner",
+              url: "https://hamidrezaashkiyan.github.io/kartnegar/",
+              explain: "Zero-permission on-device OCR scanner for Iranian bank cards, Sheba & National IDs."
+            },
+            {
+              name: "KharjNegar — Offline Expense Tracker",
+              url: "https://hamidrezaashkiyan.github.io/kharjnegar/",
+              explain: "100% offline Iranian bank SMS expense tracker with Jalali calendar analytics."
+            }
+          ]
+        }
+      ];
+
+      const WORK_GROUPS = [
+        {
+          id: "productivity",
+          title: "Productivity, Focus & Knowledge (Obsidian / BuJo / Pomodoro)",
+          desc: "Related focus timers, Bullet Journal companions, and Obsidian + Notion knowledge tools.",
+          items: [
+            {
+              repo: "ashkan-hub",
+              name: "Ashkan Hub",
+              stack: "Rust • Tauri v2 • React",
+              desc: "Unified Windows & macOS App Manager, Installer, and Changelog Viewer for all apps.",
+              platforms: ["macOS", "Windows", "CLI"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/ashkan-hub/",
+              hasRelease: true,
+              hubId: "ashkan-hub"
+            },
+            {
+              repo: "folio",
+              name: "Folio",
+              stack: "Rust • Iced • Ratatui",
+              desc: "Cross-platform Bullet Journal companion (TUI, GUI, Web, CLI) backed by Obsidian Markdown vaults.",
+              platforms: ["macOS", "Windows", "Linux"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/folio/",
+              hasRelease: true,
+              relation: "Folio Suite",
+              hubId: "folio"
+            },
+            {
+              repo: "folio-obsidian",
+              name: "Folio for Obsidian",
+              stack: "TypeScript • Obsidian",
+              desc: "Obsidian plugin adding the dedicated Folio Bullet Journal view and RTL Markdown rendering.",
+              platforms: ["Obsidian"],
+              hasRelease: true,
+              relation: "Folio Suite",
+              hubId: "folio-obsidian"
+            },
+            {
+              repo: "pomo-pet",
+              name: "PomoPet",
+              stack: "Swift 6 • WinUI 3",
+              desc: "Dual-native macOS & Windows Pomodoro and desk-break companion with 16×16 pixel-art pets.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true,
+              relation: "Focus Timers",
+              hubId: "pomo-pet"
+            },
+            {
+              repo: "pomodoro-cmdpal",
+              name: "Pomodoro Command Palette",
+              stack: "C# • .NET 10 • MSIX",
+              desc: "Minimal Pomodoro timer (25/5/15) built natively for Windows 11 PowerToys Command Palette Dock.",
+              platforms: ["Windows"],
+              hasRelease: true,
+              relation: "Focus Timers",
+              hubId: "pomodoro-cmdpal"
+            },
+            {
+              repo: "pull-timer",
+              name: "Pull Timer",
+              stack: "Swift • Windows",
+              desc: "Free, open-source Gestimer alternative — pull down from the menu bar to set quick reminders.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true,
+              relation: "Focus Timers"
+            },
+            {
+              repo: "notion-tui",
+              name: "Notion TUI",
+              stack: "Python • Textual",
+              desc: "Minimal Notion terminal client with first-class HTTP/HTTPS/SOCKS5 proxy support.",
+              platforms: ["macOS", "Windows", "CLI"],
+              hasRelease: true,
+              relation: "Notes & PKM",
+              hubId: "notion-tui"
+            },
+            {
+              repo: "obsidian-notion-sync",
+              name: "Obsidian Notion Sync",
+              stack: "TypeScript • CLI + Plugin",
+              desc: "Publish Obsidian notes to Notion and incrementally back up & restore entire vaults.",
+              platforms: ["Obsidian", "CLI"],
+              relation: "Notes & PKM"
+            },
+            {
+              repo: "obsidian-vscode-islands",
+              name: "Obsidian VS Code Islands",
+              stack: "CSS Theme",
+              desc: "Obsidian theme adding VS Code Modern-inspired floating workspace islands and subtle rounded corners.",
+              platforms: ["Obsidian"],
+              relation: "Notes & PKM"
+            },
+            {
+              repo: "obsidian-ai-os-para",
+              name: "Obsidian AI OS + PARA",
+              stack: "Markdown Vault",
+              desc: "Second Brain vault template combining PARA Method with Nick Milo's AI OS architecture.",
+              platforms: ["Obsidian"],
+              relation: "Notes & PKM"
+            }
+          ]
+        },
+        {
+          id: "system",
+          title: "macOS & Windows Desktop Utilities",
+          desc: "Native display streaming, wallpaper engines, media optimization, sound engines, and desktop enhancers.",
+          items: [
+            {
+              repo: "PadDisplay",
+              name: "PadDisplay (macOS)",
+              stack: "Swift 6 • ScreenCaptureKit",
+              desc: "Turn your iPad into an extended second monitor for macOS over Wi-Fi or USB via Safari — no iOS app needed.",
+              platforms: ["macOS"],
+              hasRelease: true,
+              relation: "PadDisplay Suite",
+              hubId: "paddisplay"
+            },
+            {
+              repo: "PadDisplay-Windows",
+              name: "PadDisplay (Windows)",
+              stack: "C# • IddCx Virtual Display",
+              desc: "Windows virtual monitor streamed to iPad Safari over Wi-Fi or USB hotspot with zero iOS app required.",
+              platforms: ["Windows"],
+              hasRelease: true,
+              relation: "PadDisplay Suite"
+            },
+            {
+              repo: "clop-rs",
+              name: "Clop-rs",
+              stack: "Rust • MozJPEG • FFmpeg",
+              desc: "Minimal-footprint automatic clipboard & Downloads image, video, and PDF optimizer with floating HUD.",
+              platforms: ["macOS", "Windows"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/clop-rs/",
+              hasRelease: true,
+              hubId: "clop-rs"
+            },
+            {
+              repo: "umbra",
+              name: "Umbra",
+              stack: "Rust • wgpu • WGSL",
+              desc: "Ultra-minimal animated dark wallpaper engine rendering GPU WGSL shaders or zero-GPU static images.",
+              platforms: ["macOS", "Windows", "Linux"],
+              hasRelease: true,
+              relation: "Desktop Look & Feel",
+              hubId: "umbra"
+            },
+            {
+              repo: "solace-rs",
+              name: "Solace-rs",
+              stack: "Rust",
+              desc: "Cross-platform automatic Light/Dark mode switcher with paired wallpapers and solar schedule.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true,
+              relation: "Desktop Look & Feel"
+            },
+            {
+              repo: "klack-rs",
+              name: "Klack-rs",
+              stack: "Rust",
+              desc: "Cross-platform mechanical keyboard, mouse, and scroll sound engine compatible 1:1 with Klack.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true,
+              relation: "Desktop Look & Feel"
+            },
+            {
+              repo: "powerclick",
+              name: "PowerClick",
+              stack: "Swift • Windows",
+              desc: "Native Finder & Explorer right-click toolbox and ShortClick radial menu for power users.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true
+            },
+            {
+              repo: "deskdash",
+              name: "DeskDash",
+              stack: "Rust • Tauri v2",
+              desc: "Native Windows 10/11 live desktop widgets & custom taskbars.",
+              platforms: ["Windows"]
+            },
+            {
+              repo: "caps-lang",
+              name: "Caps-Lang",
+              stack: "Rust • Win32",
+              desc: "macOS-style Caps Lock for Windows: short tap switches input language, hold toggles Caps Lock.",
+              platforms: ["Windows"],
+              hasRelease: true,
+              hubId: "caps-lang"
+            },
+            {
+              repo: "HiddenVirusRemover",
+              name: "Hidden Virus Remover",
+              stack: "C# • Windows",
+              desc: "Lightweight Windows utility to recover files and folders hidden by USB shortcut malware.",
+              platforms: ["Windows"],
+              hasRelease: true
+            }
+          ]
+        },
+        {
+          id: "network",
+          title: "Networking, Privacy & Telegram Ecosystem",
+          desc: "System-wide privacy blockers, local SSL reverse proxies, Telegram clients, proxies, and bots.",
+          items: [
+            {
+              repo: "aegis",
+              name: "Aegis",
+              stack: "Rust • DNS • Axum",
+              desc: "System-wide ad, tracker & OS telemetry blocker with local DNS, HTTP/SOCKS5 proxies, and live dashboard.",
+              platforms: ["macOS", "Windows"],
+              hasRelease: true,
+              hubId: "aegis"
+            },
+            {
+              repo: "ophiuchi-rs",
+              name: "Ophiuchi-rs",
+              stack: "Rust • Tauri v2 • rustls",
+              desc: "Localhost SSL reverse proxy manager with trusted Local Root CA, hosts sync, and Tunnel Edition.",
+              platforms: ["macOS", "Windows"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/ophiuchi-rs/",
+              hasRelease: true,
+              hubId: "ophiuchi-rs"
+            },
+            {
+              repo: "telegate",
+              name: "TeleGate",
+              stack: "TypeScript • Rust",
+              desc: "Dual-world Telegram WebProxy (tg://webproxy) for Cloudflare Workers and high-performance VPS/Docker.",
+              platforms: ["Web", "Docker"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/telegate/",
+              relation: "Telegram Suite"
+            },
+            {
+              repo: "tg-tui",
+              name: "tg-tui",
+              stack: "Rust • Ratatui • MTProto",
+              desc: "Pure-Rust Terminal UI Telegram client (no TDLib) with multi-account SQLite sessions and inline previews.",
+              platforms: ["macOS", "Windows", "CLI"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/tg-tui/",
+              relation: "Telegram Suite"
+            },
+            {
+              repo: "telegram-bot-mcp",
+              name: "Telegram Bot MCP",
+              stack: "Python • MCP",
+              desc: "Security-first single-user Telegram Bot MCP server for Google Antigravity and Gemini agents.",
+              platforms: ["CLI", "MCP"],
+              relation: "Telegram Suite"
+            },
+            {
+              repo: "tg-markdown-bot",
+              name: "TG Markdown Bot",
+              stack: "Python • Telegram",
+              desc: "Telegram bot converting standard GitHub/Obsidian Markdown into cleanly styled Telegram HTML.",
+              platforms: ["Bot"],
+              relation: "Telegram Suite"
+            },
+            {
+              repo: "Telegram-Desktop-Font-Changer",
+              name: "Telegram Font Changer",
+              stack: "C# • Windows",
+              desc: "Pick any installed system font (like Vazirmatn) and apply it directly to Telegram Desktop.",
+              platforms: ["Windows"],
+              hasRelease: true,
+              relation: "Telegram Suite"
+            }
+          ]
+        },
+        {
+          id: "ai-devtools",
+          title: "AI Coding Agents & Developer Tooling",
+          desc: "Tools to bootstrap dev environments, configure AI providers, share agent skills, and fix RTL in IDEs.",
+          items: [
+            {
+              repo: "agent-bridge",
+              name: "Agent Bridge",
+              stack: "Python • Bash • PowerShell",
+              desc: "Zero-dependency toolkit to install coding agents and configure Metis AI, AvalAI, Liara, OpenRouter & MCP bridges.",
+              platforms: ["macOS", "Windows", "CLI"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/agent-bridge/",
+              hubId: "agent-bridge"
+            },
+            {
+              repo: "rtl-patch",
+              name: "RTL Patch",
+              stack: "TypeScript • Node.js",
+              desc: "Cross-platform RTL (Persian/Arabic/Hebrew) prose patcher for Cursor, VS Code Copilot, Cline & OpenCode.",
+              platforms: ["macOS", "Windows", "CLI"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/rtl-patch/",
+              hubId: "rtl-patch"
+            },
+            {
+              repo: "agent-skills",
+              name: "Agent Skills",
+              stack: "Markdown • Shell",
+              desc: "Reusable Agent Skills & Rules (Gitmoji commits, .NET 10 / C# 14) for Antigravity, Cursor & Claude Code.",
+              platforms: ["CLI"]
+            },
+            {
+              repo: "wsl-dotnet-setup",
+              name: "WSL .NET Setup",
+              stack: "Bash • WSL",
+              desc: "One-command Ubuntu/Debian WSL .NET and modern CLI bootstrapper with interactive web command builder.",
+              platforms: ["Linux / WSL"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/wsl-dotnet-setup/"
+            },
+            {
+              repo: "ashkan-card-dnx",
+              name: "Ashkan Card (dnx)",
+              stack: "C# • .NET 10",
+              desc: ".NET 10 global dnx CLI tool & REPL displaying terminal business card, links, and repos.",
+              platforms: ["macOS", "Windows", "CLI"],
+              hasRelease: true,
+              hubId: "ashkan-card-dnx"
+            }
+          ]
+        },
+        {
+          id: "persian-mobile",
+          title: "Persian Utilities, Hafez & Offline Android Apps",
+          desc: "Persian typography/keyboard tools, mosque display ecosystem (Desktop + Mobile), and 100% offline Android apps (QR download).",
+          items: [
+            {
+              repo: "PersianKeyboardRedefined",
+              name: "Persian But Better",
+              stack: "MSKLC • macOS • XKB",
+              desc: "Redesigned Persian keyboard layout with Persian digits, ZWNJ half-space, installers & live web tester.",
+              platforms: ["macOS", "Windows", "Linux"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/PersianKeyboardRedefined/",
+              hasRelease: true,
+              hubId: "persian-keyboard-redefined"
+            },
+            {
+              repo: "open-fonts-installer",
+              name: "Open Fonts Installer",
+              stack: "Bash • PowerShell 7",
+              desc: "Zero-dependency interactive installer for 19 open-source Persian & coding fonts (Vazirmatn, JetBrains Mono, etc.).",
+              platforms: ["macOS", "Windows", "Linux"],
+              hubId: "open-fonts-installer"
+            },
+            {
+              repo: "Hafez",
+              name: "Hafez Desktop",
+              stack: "C# • .NET 10 • WPF",
+              desc: "Windows mosque LED/projector display manager with Quran, Mafatih, Duas, prayer times, ticker & SignalR server.",
+              platforms: ["Windows"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/Hafez/",
+              hasRelease: true,
+              relation: "Hafez Suite",
+              hubId: "hafez"
+            },
+            {
+              repo: "hafez_controller",
+              name: "Hafez Controller",
+              stack: "Flutter • Dart",
+              desc: "Persian RTL Android remote controller for Hafez desktop over local Wi-Fi via QR pairing & SignalR.",
+              platforms: ["Android"],
+              hasRelease: true,
+              isAndroidQr: true,
+              relation: "Hafez Suite"
+            },
+            {
+              repo: "kartnegar",
+              name: "KartNegar",
+              stack: "Kotlin • Jetpack Compose",
+              desc: "100% offline, zero-permission Android OCR scanner for Iranian bank cards, Sheba (IBAN) & National IDs.",
+              platforms: ["Android"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/kartnegar/",
+              hasRelease: true,
+              isAndroidQr: true,
+              relation: "Offline Android"
+            },
+            {
+              repo: "kharjnegar",
+              name: "KharjNegar",
+              stack: "Kotlin • Jetpack Compose",
+              desc: "100% offline Iranian bank SMS expense tracker with zero INTERNET permission and Jalali analytics.",
+              platforms: ["Android"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/kharjnegar/",
+              hasRelease: true,
+              isAndroidQr: true,
+              relation: "Offline Android"
+            }
+          ]
+        },
+        {
+          id: "music-games",
+          title: "Music Studio & Native Pixel-Art Games",
+          desc: "Multi-platform guitar practice studio and native 60 FPS procedural pixel-art games.",
+          items: [
+            {
+              repo: "fretpulse",
+              name: "FretPulse",
+              stack: "Swift 6 • WinUI 3 • Kotlin • PWA",
+              desc: "Multi-platform guitar studio with Pro Strobe tuner, visual metronome, drum beats, chord finder & scale explorer.",
+              platforms: ["macOS", "Windows", "Android", "Web"],
+              pageUrl: "https://hamidrezaashkiyan.github.io/fretpulse/",
+              hasRelease: true
+            },
+            {
+              repo: "pixel-blaster",
+              name: "Pixel Blaster",
+              stack: "Swift • SpriteKit",
+              desc: "Native macOS twin-stick pixel-art arena shooter with procedural sprites, SFX & controller haptics.",
+              platforms: ["macOS"],
+              hasRelease: true
+            },
+            {
+              repo: "crimson-cell",
+              name: "Crimson Cell",
+              stack: "Kotlin • Android",
+              desc: "Fast-paced 60 FPS retro Dead Cells-style pixel-art action roguelite for Android with gamepad support.",
+              platforms: ["Android"],
+              hasRelease: true,
+              isAndroidQr: true
+            }
+          ]
+        },
+        {
+          id: "backend-learning",
+          title: "Backend Architecture, .NET Libraries & Courses",
+          desc: "Production-style .NET 10 architectures, payment/SMS SDKs, and hands-on engineering courses.",
+          items: [
+            {
+              repo: "ModularMonolith",
+              name: "Modular Monolith (.NET 10)",
+              stack: "C# • ASP.NET Core • EF Core",
+              desc: "Reference 4-module Modular Monolith (Catalog, Orders, Payments, Notifications) with Clean Architecture.",
+              platforms: [".NET 10"]
+            },
+            {
+              repo: "AzkiVamClient",
+              name: "AzkiVam .NET Client",
+              stack: "C# • .NET",
+              desc: ".NET client library for integrating with the AzkiVam payment gateway.",
+              platforms: [".NET"]
+            },
+            {
+              repo: "SmsProviders.Kavenegar",
+              name: "SmsProviders.Kavenegar",
+              stack: "C# • .NET",
+              desc: "Clean .NET SMS provider integration package for Kavenegar.",
+              platforms: [".NET"]
+            },
+            {
+              repo: "mini-courses",
+              name: "Mini Courses",
+              stack: "Python • Rust • Docker • K8s",
+              desc: "Bite-sized, hands-on 5-module courses covering Design Patterns, Docker, Kubernetes, and Rust.",
+              platforms: ["Course"]
+            },
+            {
+              repo: "rust-review-course",
+              name: "Rust Review Course",
+              stack: "Rust",
+              desc: "10-lesson Cargo workspace teaching engineers how to read, audit, and review AI-generated Rust code.",
+              platforms: ["Course"]
+            }
+          ]
+        }
+      ];
+
+      // --- Theme Toggle (follows modern-web-guidance dark-mode-toggle) ---
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const themeToggleBtn = document.getElementById("themeToggle");
+
+      function getSystemScheme() {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      function getRenderedScheme() {
+        const stored = localStorage.getItem("color-scheme");
+        if (stored === "dark" || stored === "light") return stored;
+        return getSystemScheme();
+      }
+
+      function updateThemeButton() {
+        const rendered = getRenderedScheme();
+        themeToggleBtn.textContent =
+          rendered === "dark" ? "☀ Light Mode" : "☾ Dark Mode";
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const target = getRenderedScheme() === "dark" ? "light" : "dark";
+        const system = getSystemScheme();
+        try {
+          if (target === system) {
+            localStorage.removeItem("color-scheme");
+            colorSchemeMeta.content = "light dark";
+          } else {
+            localStorage.setItem("color-scheme", target);
+            colorSchemeMeta.content = target;
+          }
+        } catch (_) {
+          colorSchemeMeta.content = target;
+        }
+        updateThemeButton();
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          colorSchemeMeta.content = e.newValue ?? "light dark";
+          updateThemeButton();
+        }
+      });
+      updateThemeButton();
+
+      // --- Copy buttons ---
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          await navigator.clipboard.writeText(target.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = prev), 1600);
+        });
+      });
+
+      // --- Render Stats ---
+      const allItems = WORK_GROUPS.flatMap((g) => g.items);
+      const totalPages = PAGES_CATEGORIES.reduce((a, c) => a + c.items.length, 0);
+      const totalDownloadable = allItems.filter((i) => i.hasRelease).length;
+
+      document.getElementById("statsBar").innerHTML = `
+        <span class="stat-pill"><strong>${allItems.length}</strong> Public Works</span>
+        <span class="stat-pill"><strong>${totalPages}</strong> Live GitHub Pages</span>
+        <span class="stat-pill"><strong>${totalDownloadable}</strong> Downloadable Releases</span>
+        <span class="stat-pill"><strong>${WORK_GROUPS.length}</strong> Related Ecosystems</span>
+      `;
+
+      // --- Render GitHub Pages Directory ---
+      const pagesGrid = document.getElementById("pagesDirectoryGrid");
+      pagesGrid.innerHTML = PAGES_CATEGORIES.map(
+        (cat) => `
+        <article class="pages-cat-card">
+          <div class="pages-cat-title">
+            <span>${cat.title}</span>
+            <span class="badge">${cat.items.length}</span>
+          </div>
+          <p class="pages-cat-desc">${cat.desc}</p>
+          <div class="page-link-list">
+            ${cat.items
+              .map(
+                (item) => `
+              <a class="page-link-item" href="${item.url}" target="_blank" rel="noopener">
+                <div>
+                  <strong>${item.name}</strong>
+                  <span>${item.explain}</span>
+                </div>
+                <span class="page-arrow">Visit ↗</span>
+              </a>
+            `
+              )
+              .join("")}
+          </div>
+        </article>
+      `
+      ).join("");
+
+      // --- Filter State & Rendering ---
+      let activeCategory = "all";
+      let liveOnly = false;
+      let releasesOnly = false;
+      let searchQuery = "";
+      const releaseCache = new Map();
+
+      const pillsEl = document.getElementById("categoryPills");
+      const pillDefs = [
+        { id: "all", label: "All Ecosystems" },
+        ...WORK_GROUPS.map((g) => ({
+          id: g.id,
+          label: g.title.split("(")[0].trim()
+        }))
+      ];
+
+      function renderPills() {
+        pillsEl.innerHTML = pillDefs
+          .map(
+            (p) => `
+          <button type="button" class="pill ${activeCategory === p.id ? "active" : ""}" data-cat="${p.id}">
+            ${p.label}
+          </button>
+        `
+          )
+          .join("");
+        pillsEl.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.cat;
+            renderPills();
+            renderWorks();
+          });
+        });
+      }
+
+      document.getElementById("toggleLiveOnly").addEventListener("click", (e) => {
+        liveOnly = !liveOnly;
+        e.currentTarget.classList.toggle("active", liveOnly);
+        renderWorks();
+      });
+
+      document
+        .getElementById("toggleReleasesOnly")
+        .addEventListener("click", (e) => {
+          releasesOnly = !releasesOnly;
+          e.currentTarget.classList.toggle("active", releasesOnly);
+          renderWorks();
+        });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderWorks();
+      });
+
+      function renderWorks() {
+        const container = document.getElementById("worksContainer");
+        const html = WORK_GROUPS.filter(
+          (g) => activeCategory === "all" || g.id === activeCategory
+        )
+          .map((group) => {
+            const filtered = group.items.filter((item) => {
+              if (liveOnly && !item.pageUrl) return false;
+              if (releasesOnly && !item.hasRelease) return false;
+              if (!searchQuery) return true;
+              const hay = `${item.name} ${item.repo} ${item.stack} ${item.desc} ${(item.platforms || []).join(" ")} ${item.relation || ""}`.toLowerCase();
+              return hay.includes(searchQuery);
+            });
+            if (filtered.length === 0) return "";
+            return `
+            <div class="group-section">
+              <div class="group-header">
+                <h3>${group.title}</h3>
+                <p>${group.desc}</p>
+              </div>
+              <div class="cards-grid">
+                ${filtered
+                  .map((item) => {
+                    const repoUrl = `https://github.com/${OWNER}/${item.repo}`;
+                    const releasesUrl = `${repoUrl}/releases`;
+                    return `
+                    <article class="work-card">
+                      <div>
+                        <div class="work-top">
+                          <h4 class="work-title">${item.name}</h4>
+                          <span class="badge">${item.stack}</span>
+                        </div>
+                        <div class="work-meta">
+                          ${item.pageUrl ? `<span class="badge live">Live Page</span>` : ""}
+                          ${item.relation ? `<span class="badge rel-group">${item.relation}</span>` : ""}
+                          ${item.isAndroidQr ? `<span class="badge qr">Android QR</span>` : ""}
+                          ${item.platforms.map((p) => `<span class="badge">${p}</span>`).join("")}
+                        </div>
+                        <p class="work-desc" style="margin-top:10px">${item.desc}</p>
+                      </div>
+                      <div class="work-actions">
+                        ${
+                          item.pageUrl
+                            ? `<a class="btn live-btn" href="${item.pageUrl}" target="_blank" rel="noopener">Live Page ↗</a>`
+                            : ""
+                        }
+                        ${
+                          item.hasRelease
+                            ? `<button class="btn primary" type="button" data-quick="${item.repo}">${
+                                item.isAndroidQr ? "QR & APK ↓" : "Quick Download ↓"
+                              }</button>`
+                            : ""
+                        }
+                        <a class="btn" href="${item.hasRelease ? releasesUrl : repoUrl}" target="_blank" rel="noopener">GitHub</a>
+                      </div>
+                    </article>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+
+        container.innerHTML =
+          html ||
+          `<p style="color:var(--text-muted);text-align:center;padding:36px 0">No matching projects found. Try clearing your filters.</p>`;
+
+        container.querySelectorAll("[data-quick]").forEach((btn) => {
+          btn.addEventListener("click", () => openQuickModal(btn.dataset.quick));
+        });
+      }
+
+      // --- Quick Download Modal (<dialog closedby="any"> + mandatory Safari fallback) ---
+      const modal = document.getElementById("quickModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSubtitle = document.getElementById("modalSubtitle");
+      const modalBody = document.getElementById("modalBody");
+      document
+        .getElementById("modalCloseBtn")
+        .addEventListener("click", () => modal.close());
+
+      // Fallback for browsers without closedby support (e.g., Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        modal.addEventListener("click", (event) => {
+          if (event.target !== modal) return;
+          const rect = modal.getBoundingClientRect();
+          const isDialogContent =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (isDialogContent) return;
+          modal.close();
+        });
+      }
+
+      async function fetchLatestRelease(repo) {
+        if (releaseCache.has(repo)) return releaseCache.get(repo);
+        try {
+          const cached = sessionStorage.getItem(`rel:${repo}`);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            releaseCache.set(repo, parsed);
+            return parsed;
+          }
+        } catch (_) {}
+        const res = await fetch(
+          `https://api.github.com/repos/${OWNER}/${repo}/releases/latest`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        releaseCache.set(repo, data);
+        try {
+          sessionStorage.setItem(`rel:${repo}`, JSON.stringify(data));
+        } catch (_) {}
+        return data;
+      }
+
+      async function openQuickModal(repo) {
+        const item = allItems.find((i) => i.repo === repo);
+        if (!item) return;
+
+        const releasesUrl = `https://github.com/${OWNER}/${repo}/releases`;
+        modalTitle.textContent = item.name;
+        modalSubtitle.textContent = `${OWNER}/${repo} • Loading latest release...`;
+        modalBody.innerHTML = `<p style="color:var(--text-muted);font-size:0.86rem">Fetching live installers from GitHub Releases...</p>`;
+        modal.showModal();
+
+        let rel = null;
+        try {
+          rel = await fetchLatestRelease(repo);
+        } catch (_) {
+          rel = null;
+        }
+
+        modalSubtitle.textContent = rel
+          ? `Latest release: ${rel.tag_name} • Published ${(rel.published_at || "").split("T")[0]}`
+          : `GitHub Releases (${OWNER}/${repo})`;
+
+        let parts = [];
+
+        if (item.isAndroidQr) {
+          const apk = rel?.assets?.find((a) =>
+            a.name.toLowerCase().endsWith(".apk")
+          );
+          const targetUrl = apk ? apk.browser_download_url : releasesUrl;
+          const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+            targetUrl
+          )}`;
+          parts.push(`
+            <div class="qr-box">
+              <img src="${qrImg}" alt="QR code for ${item.name} download" />
+              <div>
+                <strong>Scan with your Android phone</strong>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">
+                  ${apk ? `Direct APK download (${apk.name})` : "Opens GitHub Releases page"}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+                <a class="btn primary" href="${targetUrl}" target="_blank" rel="noopener">Direct Download ↓</a>
+                <a class="btn" href="${releasesUrl}" target="_blank" rel="noopener">Releases Page ↗</a>
+              </div>
+            </div>
+          `);
+        }
+
+        if (item.hubId && !item.isAndroidQr) {
+          parts.push(`
+            <div class="install-box" style="box-shadow:none">
+              <div class="install-box-head">
+                <span>Install via Ashkan Hub CLI</span>
+              </div>
+              <div class="cmd-row">
+                <code id="modalCliCmd">ashkan-hub install ${item.hubId}</code>
+                <button class="copy-btn" type="button" id="modalCopyCli">Copy</button>
+              </div>
+            </div>
+          `);
+        }
+
+        if (rel && rel.assets && rel.assets.length > 0) {
+          parts.push(`
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:8px">
+                Direct Release Installers (${rel.assets.length})
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                ${rel.assets
+                  .map(
+                    (a) => `
+                  <div class="asset-row">
+                    <div>
+                      <div class="asset-name">${a.name}</div>
+                      <div class="asset-size">${(a.size / (1024 * 1024)).toFixed(1)} MB</div>
+                    </div>
+                    <a class="btn primary" href="${a.browser_download_url}" target="_blank" rel="noopener">Download ↓</a>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `);
+        } else {
+          parts.push(`
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn primary" href="${releasesUrl}" target="_blank" rel="noopener">Open GitHub Releases ↗</a>
+              ${
+                item.pageUrl
+                  ? `<a class="btn live-btn" href="${item.pageUrl}" target="_blank" rel="noopener">Open Live Page ↗</a>`
+                  : ""
+              }
+            </div>
+          `);
+        }
+
+        modalBody.innerHTML = parts.join("");
+
+        const copyCliBtn = document.getElementById("modalCopyCli");
+        if (copyCliBtn) {
+          copyCliBtn.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(`ashkan-hub install ${item.hubId}`);
+            copyCliBtn.textContent = "Copied!";
+            setTimeout(() => (copyCliBtn.textContent = "Copy"), 1500);
+          });
+        }
+      }
+
+      renderPills();
+      renderWorks();
+    </script>
+  </body>
+</html>

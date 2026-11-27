@@ -1,5 +1,7 @@
 # Ashkan Hub
 
+🌐 **Live Portal & Directory**: https://hamidrezaashkiyan.github.io/ashkan-hub/
+
 Unified **Windows & macOS** Desktop App Store + CLI to discover, install, update, uninstall, and inspect release changelogs for all [HamidRezaAshkiyan](https://github.com/HamidRezaAshkiyan) apps and tools in one place.
 
 ## Features
